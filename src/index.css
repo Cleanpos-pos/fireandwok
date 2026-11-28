@@ -864,6 +864,13 @@ p { margin: 0; }
   .fw-menu__panel { padding: 28px; border-radius: 22px; }
   .fw-menu__list { grid-template-columns: 1fr; gap: 0; }
 }
+/* Phones: long multi-size prices (e.g. wine 125ml / 250ml / bottle) drop to their own line
+   instead of squeezing the item name into a narrow column. */
+@media (max-width: 540px) {
+  .fw-menu__item { flex-wrap: wrap; row-gap: 4px; }
+  .fw-menu__item-name { flex: 1 1 55%; min-width: 55%; }
+  .fw-menu__dots { flex: 1 1 24px; }
+}
 
 /* ============= EXPERIENCE STRIP ============= */
 .fw-experience { background: var(--paper); }

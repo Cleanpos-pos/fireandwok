@@ -404,9 +404,132 @@ const MENU: Record<string, { label: string; categories: MenuCategory[] }> = {
       },
     ],
   },
+  // Dine-in bar menu (Wine, Alcohol & Spirits card). Not on the online ordering menu.
+  drinks: {
+    label: 'Drinks & Wine',
+    categories: [
+      {
+        title: 'White Wine',
+        note: 'Prices: 125ml / 250ml / bottle — V = suitable for vegetarians',
+        items: [
+          { code: '1', name: 'House White, Cintila', price: '£5.50 / £7.50 / £21.95', veg: true, note: 'Setúbal, Portugal 10% — zesty and spicy, sun-ripened peach, creamy palate, zingy finish' },
+          { code: '2', name: 'Sauvignon Blanc Reserva, Viña Echeverría', price: '£6.50 / £8.50 / £24.95', veg: true, note: 'Valle de Curicó, Chile 12% — passion fruit, grapefruit and lemon sherbet; easy-drinking' },
+          { code: '3', name: 'Unoaked Chardonnay, Foundstone, Berton Vineyard', price: '£25.95 btl', veg: true, note: 'South Eastern Australia 13% — candied lemon, pineapple and peach, zesty finish' },
+          { code: '4', name: 'Pinot Grigio, Il Casone', price: '£24.95 btl', veg: true, note: 'Veneto, Italy 11.5% — fresh and easy-drinking, spicy apple and vanilla' },
+          { code: '5', name: 'Sauvignon Blanc, Bishops Leap', price: '£29.95 btl', note: 'Marlborough, New Zealand 12% — full and crisp, passion fruit, gooseberry and herbal tones' },
+        ],
+      },
+      {
+        title: 'Red Wine',
+        note: 'Prices: 125ml / 250ml / bottle',
+        items: [
+          { code: '6', name: 'House Red, Cintila', price: '£6.50 / £7.50 / £21.95', veg: true, note: 'Setúbal, Portugal 10% — juicy, plummy and vanilla; soft and easy-drinking' },
+          { code: '7', name: 'Merlot Reserva, Viña Echeverría', price: '£6.50 / £8.50 / £24.95', veg: true, note: 'Valle de Curicó, Chile 13.5% — cherries, strawberries, blackberry and black pepper' },
+          { code: '8', name: 'Shiraz, Foundstone, Berton Vineyard', price: '£27.95 btl', note: 'South Eastern Australia 14% — blackberry jam, eucalyptus and vanilla' },
+          { code: '9', name: 'Rioja Crianza, Hugonell', price: '£27.95 btl', veg: true, note: 'Rioja, Spain 13.5% — smooth red berried fruits with subtle oaky spice and vanilla' },
+          { code: '10', name: 'Malbec, Raíces, Andeluna', price: '£27.95 btl', veg: true, note: 'Mendoza, Argentina 13% — floral, plum and wild blueberry' },
+        ],
+      },
+      {
+        title: 'Rosé Wine',
+        note: 'Prices: 125ml / 250ml / bottle',
+        items: [
+          { code: '11', name: 'Zinfandel Blush, Zin Heaven', price: '£5.50 / £7.50 / £21.95', veg: true, note: 'USA 10.5% — red berry, pink grapefruit, smooth berry and vanilla' },
+          { code: '12', name: 'Pinot Grigio Blush, Novità', price: '£6.50 / £8.50 / £22.95', veg: true, note: 'Veneto, Italy 11% — red fruits, rose petal and grapefruit zest' },
+        ],
+      },
+      {
+        title: 'Sparkling & Champagne',
+        note: 'Prices: 125ml / bottle',
+        items: [
+          { code: '13', name: 'Prosecco Extra Dry, Canal Grando', price: '£8.95 / £29.95', veg: true, note: 'Veneto, Italy 11% — gentle mousse, vibrant citrus and floral notes' },
+          { code: '14', name: 'Bernard Remy, Brut Carte Blanche', price: '£55.00 btl', veg: true, note: 'Champagne, France 12% — lime, lemon, honey and brioche' },
+          { code: '15', name: 'Moët et Chandon, Brut Impérial', price: '£69.50 btl', note: 'Champagne, France 12.5% — creamy and toasty, caramel, citrus and stone fruit' },
+        ],
+      },
+      {
+        title: 'Sake',
+        note: 'Prices: single / bottle',
+        items: [
+          { name: 'Hyōgo Japan, Daiginjo Nº1 — Dreamsake', price: '£7.95 / £45.00', note: 'Smooth Japanese sake' },
+        ],
+      },
+      {
+        title: 'Beer',
+        items: [
+          { name: 'Birra Moretti (draught)', price: '£3.95 / £6.95', note: '½ pint / pint' },
+          { name: 'Tiger', price: '£4.50', note: '330ml bottle' },
+          { name: 'Corona', price: '£4.50', note: '330ml bottle' },
+          { name: 'Peroni', price: '£4.50', note: '330ml bottle' },
+          { name: 'Asahi Super Dry 0.0%', price: '£4.50', note: '330ml bottle, alcohol free' },
+        ],
+      },
+      {
+        title: 'Cider',
+        note: '500ml bottle',
+        items: [
+          { name: 'Kopparberg (mixed fruit)', price: '£5.50' },
+          { name: 'Magners Original', price: '£5.50' },
+        ],
+      },
+      {
+        title: 'Spirits',
+        note: 'Prices: single / double',
+        items: [
+          { name: 'Grey Goose Original Vodka', price: '£5.50 / £8.00' },
+          { name: 'Bacardi Spiced Rum', price: '£4.50 / £8.00' },
+          { name: 'Jack Daniels', price: '£4.50 / £8.00' },
+          { name: 'Double Black Label', price: '£5.50 / £9.00' },
+          { name: 'Glenfiddich', price: '£5.50 / £9.00' },
+          { name: 'Courvoisier VS', price: '£4.50 / £6.00' },
+          { name: 'Martell VS', price: '£6.50 / £8.50' },
+          { name: 'Rémy Martin', price: '£5.50 / £9.00' },
+          { name: 'Pink Gin', price: '£4.50 / £4.50' },
+          { name: 'Gordons Gin', price: '£4.50 / £4.50' },
+          { name: 'Hendricks Gin', price: '£5.50 / £9.00' },
+          { name: 'All mixers', price: '£2.50' },
+        ],
+      },
+      {
+        title: 'Liqueurs & Aperitifs',
+        note: 'Prices: single / double',
+        items: [
+          { name: 'Tequila', price: '£4.50 / £8.00' },
+          { name: 'Sambuca', price: '£4.50 / £8.00' },
+          { name: 'Archers', price: '£4.50 / £8.00' },
+          { name: 'Pimms', price: '£4.50 / £8.00' },
+          { name: 'Malibu', price: '£4.50 / £8.00' },
+          { name: 'Tia Maria', price: '£4.50 / £8.00' },
+          { name: 'Baileys', price: '£4.50 / £8.00' },
+        ],
+      },
+      {
+        title: 'Soft Drinks & Juices',
+        items: [
+          { name: 'Coke / Diet / Zero / Sprite / Fanta', price: '£3.50' },
+          { name: 'Still / sparkling water', price: '£3.50' },
+          { name: 'Appletiser', price: '£3.50' },
+          { name: 'J2O', price: '£3.50' },
+          { name: 'Tonic water', price: '£2.75' },
+          { name: 'Slimline tonic water', price: '£2.75' },
+          { name: 'Soda water', price: '£2.75' },
+          { name: 'Juice — orange / apple / pineapple', price: '£2.75' },
+        ],
+      },
+      {
+        title: 'Hot Beverages',
+        items: [
+          { name: 'Hot chocolate', price: '£3.50' },
+          { name: 'Regular tea / decaf', price: '£3.50' },
+          { name: 'Green tea', price: '£3.50' },
+          { name: 'Regular coffee / decaf', price: '£3.50' },
+        ],
+      },
+    ],
+  },
 };
 
-const TAB_ORDER = ['starters', 'poultry', 'beef', 'pork', 'seafood', 'duck', 'vegan', 'rice', 'noodles', 'glutenFree', 'extras'];
+const TAB_ORDER = ['starters', 'poultry', 'beef', 'pork', 'seafood', 'duck', 'vegan', 'rice', 'noodles', 'glutenFree', 'extras', 'drinks'];
 
 // =============== BOOKING CONTEXT ===============
 const BookingContext = createContext<{ open: () => void }>({ open: () => {} });
