@@ -1165,6 +1165,10 @@ function Footer() {
           <span>Made with fire in PE1.</span>
         </div>
       </div>
+      <p style={{ margin: 0, padding: "6px 12px 8px", textAlign: "center", fontSize: "9px", lineHeight: 1.4, opacity: 0.5 }}>
+        <a href="/epos-guides/index.html" style={{ color: "inherit", textDecoration: "none" }}>EPOS guides</a>{" · "}Website by{" "}
+        <a href="https://www.posso.co.uk/" style={{ color: "inherit", textDecoration: "none" }}>Posso</a>
+      </p>
     </footer>
   );
 }
